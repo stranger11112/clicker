@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Devincraft — 3D Minecraft</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+
+    <div id="crosshair">+</div>
+
+    <div id="hotbar"></div>
+
+    <div id="hud">
+      <div id="fps"></div>
+      <div id="coords"></div>
+    </div>
+
+    <div id="menu">
+      <div id="menu-inner">
+        <h1>Devincraft</h1>
+        <p class="subtitle">A tiny 3D Minecraft clone built with Three.js</p>
+        <button id="play">Play</button>
+        <div class="controls">
+          <h3>Controls</h3>
+          <ul>
+            <li><b>WASD</b> — move</li>
+            <li><b>Space</b> — jump (double-tap to toggle fly)</li>
+            <li><b>Shift</b> — fly down / sprint</li>
+            <li><b>Mouse</b> — look</li>
+            <li><b>Left click</b> — break block</li>
+            <li><b>Right click</b> — place block</li>
+            <li><b>1–8 / scroll</b> — select block</li>
+            <li><b>Esc</b> — release mouse</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

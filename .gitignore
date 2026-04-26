@@ -1,0 +1,15 @@
+# Editor/IDE
+.idea/
+.vscode/
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+
+# Local test artifacts
+screenshots/
+
+# OS
+.DS_Store
+Thumbs.db
