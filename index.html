@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0b0d1a">
+    <title>Geometry Dash</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Yandex Games SDK -->
+    <script src="https://yandex.ru/games/sdk/v2"></script>
+</head>
+<body>
+    <div id="game-root">
+        <canvas id="game-canvas"></canvas>
+
+        <!-- HUD -->
+        <div id="hud" class="hidden">
+            <div class="hud-row">
+                <div class="hud-label">SCORE</div>
+                <div id="score" class="hud-value">0</div>
+            </div>
+            <div class="hud-row">
+                <div class="hud-label">BEST</div>
+                <div id="best" class="hud-value">0</div>
+            </div>
+            <div class="hud-row">
+                <div class="hud-label">ATTEMPT</div>
+                <div id="attempt" class="hud-value">1</div>
+            </div>
+        </div>
+
+        <!-- Loading screen -->
+        <div id="loading-screen" class="overlay">
+            <div class="logo">
+                <span class="logo-block logo-block-1"></span>
+                <span class="logo-block logo-block-2"></span>
+                <span class="logo-block logo-block-3"></span>
+            </div>
+            <h1 class="title">GEOMETRY DASH</h1>
+            <p class="subtitle">Загрузка...</p>
+            <div class="loader">
+                <div class="loader-bar"></div>
+            </div>
+        </div>
+
+        <!-- Main menu -->
+        <div id="menu-screen" class="overlay hidden">
+            <div class="logo">
+                <span class="logo-block logo-block-1"></span>
+                <span class="logo-block logo-block-2"></span>
+                <span class="logo-block logo-block-3"></span>
+            </div>
+            <h1 class="title">GEOMETRY DASH</h1>
+            <p class="subtitle">Нажми <span class="kbd">Пробел</span> или коснись экрана, чтобы прыгнуть</p>
+
+            <div class="best-card">
+                <div class="best-card-label">Лучший результат</div>
+                <div id="menu-best" class="best-card-value">0</div>
+            </div>
+
+            <div class="menu-buttons">
+                <button id="btn-play" class="btn btn-primary">▶ ИГРАТЬ</button>
+                <button id="btn-leaderboard" class="btn btn-secondary">🏆 Таблица лидеров</button>
+            </div>
+
+            <p class="hint">Tip: посмотри короткую рекламу — получишь щит на новую попытку</p>
+        </div>
+
+        <!-- Game over screen -->
+        <div id="gameover-screen" class="overlay hidden">
+            <h2 class="title-small">GAME OVER</h2>
+
+            <div class="result">
+                <div class="result-row">
+                    <div class="result-label">Счёт</div>
+                    <div id="final-score" class="result-value">0</div>
+                </div>
+                <div class="result-row">
+                    <div class="result-label">Рекорд</div>
+                    <div id="final-best" class="result-value">0</div>
+                </div>
+                <div class="result-row">
+                    <div class="result-label">Попытка</div>
+                    <div id="final-attempt" class="result-value">1</div>
+                </div>
+            </div>
+
+            <div id="new-record" class="new-record hidden">🏆 НОВЫЙ РЕКОРД!</div>
+
+            <div class="gameover-buttons">
+                <button id="btn-revive" class="btn btn-reward">
+                    📺 Продолжить за рекламу
+                    <span class="btn-sub">+ щит на 3 сек</span>
+                </button>
+                <button id="btn-retry" class="btn btn-primary">↻ Заново</button>
+                <button id="btn-menu" class="btn btn-secondary">⌂ Меню</button>
+            </div>
+        </div>
+
+        <!-- Leaderboard screen -->
+        <div id="leaderboard-screen" class="overlay hidden">
+            <h2 class="title-small">🏆 ТАБЛИЦА ЛИДЕРОВ</h2>
+            <div id="leaderboard-list" class="leaderboard-list">
+                <p class="hint">Загрузка...</p>
+            </div>
+            <button id="btn-lb-close" class="btn btn-secondary">Закрыть</button>
+        </div>
+
+        <!-- Pause indicator -->
+        <div id="pause-screen" class="overlay hidden">
+            <h2 class="title-small">ПАУЗА</h2>
+            <button id="btn-resume" class="btn btn-primary">Продолжить</button>
+        </div>
+
+        <!-- Mobile tap hint -->
+        <div id="tap-hint" class="tap-hint hidden">TAP</div>
+    </div>
+
+    <script src="yandex-sdk.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
