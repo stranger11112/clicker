@@ -23,6 +23,19 @@
         ready: false,
     };
 
+    /**
+     * Подавляем шумные unhandled promise rejection из самого SDK Яндекса,
+     * которые приходят, когда страница не открыта внутри Яндекс.Игр (нет
+     * родительского iframe для postMessage). На реальной площадке таких
+     * ошибок не будет; все остальные ошибки остаются видимыми.
+     */
+    window.addEventListener('unhandledrejection', (ev) => {
+        const msg = ev.reason && (ev.reason.message || String(ev.reason));
+        if (msg && /no parent to post message/i.test(msg)) {
+            ev.preventDefault();
+        }
+    });
+
     /** Безопасное чтение из localStorage. */
     function readLocal() {
         try {
@@ -87,36 +100,37 @@
     }
 
     /**
-     * Сообщить SDK, что игра загружена и готова к рендеру.
-     * Это влияет на отображение прелоадера Яндекс.Игр.
+     * Безопасный вызов: проглатывает и синхронные исключения, и unhandled
+     * promise rejection от SDK методов (в локальной среде, вне iframe
+     * Яндекс Игр, многие вызовы падают с 'No parent to post message').
      */
+    function safeCall(fn) {
+        try {
+            const result = fn();
+            if (result && typeof result.catch === 'function') {
+                result.catch(() => { /* ignore async rejection */ });
+            }
+            return result;
+        } catch (e) {
+            return undefined;
+        }
+    }
+
     function signalReady() {
         if (state.ready) return;
         state.ready = true;
-        try {
-            state.ysdk?.features?.LoadingAPI?.ready?.();
-            console.info('[YSDK] LoadingAPI.ready() called');
-        } catch (e) {
-            console.warn('[YSDK] LoadingAPI.ready failed:', e);
-        }
+        safeCall(() => state.ysdk?.features?.LoadingAPI?.ready?.());
+        console.info('[YSDK] LoadingAPI.ready() called');
     }
 
     /** Сообщить SDK, что начался игровой процесс (для умного показа рекламы). */
     function gameplayStart() {
-        try {
-            state.ysdk?.features?.GameplayAPI?.start?.();
-        } catch (e) {
-            /* ignore */
-        }
+        safeCall(() => state.ysdk?.features?.GameplayAPI?.start?.());
     }
 
     /** Сообщить SDK, что игровой процесс остановлен. */
     function gameplayStop() {
-        try {
-            state.ysdk?.features?.GameplayAPI?.stop?.();
-        } catch (e) {
-            /* ignore */
-        }
+        safeCall(() => state.ysdk?.features?.GameplayAPI?.stop?.());
     }
 
     /**
